@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Discord</title>
+</head>
+<body>
+<button onclick="openCloakedWindow()">Open Window</button>
+
+<script>
+function openCloakedWindow() {
+  // 1. Open about:blank with a specific target name ('myCustomWindow')
+  const newWin = window.open('about:blank', 'https://discord.com', 'width=800,height=600');
+
+  if (newWin) {
+    // 2. Write a full-screen iframe into the new window's document
+    newWin.document.open();
+    newWin.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>🔒 https://discord.com</title>
+        <style>
+          body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+          iframe { width: 100%; height: 100%; border: none; }
+        </style>
+      </head>
+      <body>
+        <iframe src="/3/src/index.html"></iframe>
+      </body>
+      </html>
+    `);
+    newWin.document.close();
+  }
+}
+</script>
+</body>
+</html>
